@@ -39,6 +39,16 @@ static void delay_us(uint32_t microseconds)
   }
 }
 
+static bool delay_while_pressed(uint32_t milliseconds)
+{
+  while (milliseconds-- > 0U) {
+    if (fault_flags != MOTOR_FAULT_NONE ||
+        HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin) != GPIO_PIN_RESET) return false;
+    HAL_Delay(1U);
+  }
+  return true;
+}
+
 void foc_init(void)
 {
   fault_flags = MOTOR_FAULT_NONE;
@@ -99,7 +109,7 @@ bool foc_startup_run(void)
 {
   if (fault_flags != MOTOR_FAULT_NONE || !fault_inputs_healthy()) return false;
   if (!foc_apply_six_step(0U, MOTOR_START_DUTY) || !foc_enable_driver()) return false;
-  HAL_Delay(MOTOR_ALIGN_TIME_MS);
+  if (!delay_while_pressed(MOTOR_ALIGN_TIME_MS)) return fault_flags == MOTOR_FAULT_NONE;
   for (uint32_t i = 0U; i < MOTOR_RAMP_STEPS; ++i) {
     if (HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin) != GPIO_PIN_RESET) return true;
     if (!foc_apply_six_step((uint8_t)(i % 6U), MOTOR_START_DUTY)) return false;
@@ -126,9 +136,14 @@ bool foc_clear_faults(void)
 {
   foc_disable_driver();
   if ((fault_flags & MOTOR_FAULT_SPI) != 0U) return false;
-  if (!fault_inputs_healthy()) return false;
-  fault_flags = MOTOR_FAULT_NONE;
-  return true;
+  const uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+  const bool healthy = fault_inputs_healthy();
+  if (healthy) fault_flags = MOTOR_FAULT_NONE;
+  if (primask == 0U) __enable_irq();
+  __DSB();
+  __ISB();
+  return healthy && fault_inputs_healthy() && fault_flags == MOTOR_FAULT_NONE;
 }
 
 uint32_t foc_fault_flags(void)

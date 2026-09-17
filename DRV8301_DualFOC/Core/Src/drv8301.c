@@ -41,14 +41,16 @@ bool drv8301_init(void)
   uint16_t status2;
   uint16_t control1;
   uint16_t control2;
-  HAL_GPIO_WritePin(DRV1_EN_GATE_GPIO_Port, DRV1_EN_GATE_Pin, GPIO_PIN_RESET);
   HAL_GPIO_WritePin(DRV1_NCS_GPIO_Port, DRV1_NCS_Pin, GPIO_PIN_SET);
-  HAL_Delay(100U);
-  if (!drv8301_read(DRV8301_REG_STATUS2, &status2)) return false;
-  if ((status2 & DRV8301_STATUS2_DEVICE_ID_MASK) != DRV8301_DEVICE_ID) return false;
-  if (!drv8301_write(DRV8301_REG_CONTROL1, DRV8301_CONTROL1_SAFE)) return false;
-  if (!drv8301_write(DRV8301_REG_CONTROL2, DRV8301_CONTROL2_GAIN_10)) return false;
-  if (!drv8301_read(DRV8301_REG_CONTROL1, &control1)) return false;
-  if (!drv8301_read(DRV8301_REG_CONTROL2, &control2)) return false;
-  return control1 == DRV8301_CONTROL1_SAFE && control2 == DRV8301_CONTROL2_GAIN_10;
+  HAL_GPIO_WritePin(DRV1_EN_GATE_GPIO_Port, DRV1_EN_GATE_Pin, GPIO_PIN_SET);
+  HAL_Delay(10U);
+  const bool ok = drv8301_read(DRV8301_REG_STATUS2, &status2) &&
+                  (status2 & DRV8301_STATUS2_DEVICE_ID_MASK) == DRV8301_DEVICE_ID &&
+                  drv8301_write(DRV8301_REG_CONTROL1, DRV8301_CONTROL1_SAFE) &&
+                  drv8301_write(DRV8301_REG_CONTROL2, DRV8301_CONTROL2_GAIN_10) &&
+                  drv8301_read(DRV8301_REG_CONTROL1, &control1) &&
+                  drv8301_read(DRV8301_REG_CONTROL2, &control2) &&
+                  control1 == DRV8301_CONTROL1_SAFE && control2 == DRV8301_CONTROL2_GAIN_10;
+  if (!ok) HAL_GPIO_WritePin(DRV1_EN_GATE_GPIO_Port, DRV1_EN_GATE_Pin, GPIO_PIN_RESET);
+  return ok;
 }

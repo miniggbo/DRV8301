@@ -129,7 +129,7 @@ int main(void)
   ws2812_set_rgb(0, 0, 0);  // 初始熄灭
 
   foc_init();
-  if (!drv8301_init()) foc_emergency_stop(MOTOR_FAULT_SPI);
+  bool key4_previous = HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin) == GPIO_PIN_RESET;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -142,15 +142,18 @@ int main(void)
     foc_disable_driver();
     ws2812_set_rgb(255, 0, 0);
 
-    uint8_t key4 = HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin);
-    if (!key4) {
+    const bool key4_pressed = HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin) == GPIO_PIN_RESET;
+    if (motor_button_pressed_edge(key4_pressed, &key4_previous)) {
       if (foc_fault_flags() == MOTOR_FAULT_NONE || foc_clear_faults()) {
-        ws2812_set_rgb(0, 255, 0);
-        foc_startup_run();
+        if (drv8301_init()) {
+          ws2812_set_rgb(0, 255, 0);
+          foc_startup_run();
+        } else {
+          foc_emergency_stop(MOTOR_FAULT_SPI);
+        }
       }
       foc_disable_driver();
       ws2812_set_rgb(255, 0, 0);
-      HAL_Delay(1000);
     }
 
     HAL_Delay(100);

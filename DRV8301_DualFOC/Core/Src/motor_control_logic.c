@@ -77,3 +77,11 @@ bool motor_current_over_limit(float current, float limit)
   if (limit <= 0.0f) return true;
   return current > limit || current < -limit;
 }
+
+bool motor_button_pressed_edge(bool pressed, bool *previous_pressed)
+{
+  if (previous_pressed == 0) return false;
+  const bool edge = pressed && !*previous_pressed;
+  *previous_pressed = pressed;
+  return edge;
+}

@@ -73,6 +73,16 @@ static void test_current_conversion(void)
   assert(motor_current_over_limit(0.5f, 1.0f) == false);
 }
 
+static void test_button_edge(void)
+{
+  bool previous = false;
+  assert(motor_button_pressed_edge(true, &previous));
+  assert(!motor_button_pressed_edge(true, &previous));
+  assert(!motor_button_pressed_edge(false, &previous));
+  assert(motor_button_pressed_edge(true, &previous));
+  assert(!motor_button_pressed_edge(true, NULL));
+}
+
 int main(void)
 {
   test_spi_frames();
@@ -80,5 +90,6 @@ int main(void)
   test_limits_and_ramp();
   test_fault_latch();
   test_current_conversion();
+  test_button_edge();
   return 0;
 }
