@@ -47,6 +47,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     Core/Src/ws2812.c
     Core/Src/foc.c
     Core/Src/drv8301.c
+    Core/Src/motor_control_logic.c
 )
 
 # Add include paths

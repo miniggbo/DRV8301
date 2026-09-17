@@ -30,6 +30,7 @@
 #include "gpio.h"
 #include "ws2812.h"
 #include "foc.h"
+#include "drv8301.h"
 #include <stdio.h>
 
 /* Private includes ----------------------------------------------------------*/
@@ -127,28 +128,8 @@ int main(void)
   ws2812_init();
   ws2812_set_rgb(0, 0, 0);  // 初始熄灭
 
-  ADC_ChannelConfTypeDef bus_channel = {0};
-  hadc3.Init.ScanConvMode = ADC_SCAN_DISABLE;
-  hadc3.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
-  hadc3.Init.ContinuousConvMode = DISABLE;
-  hadc3.Init.NbrOfConversion = 1;
-  hadc3.Init.ConversionDataManagement = ADC_CONVERSIONDATA_DR;
-  if (HAL_ADC_Init(&hadc3) != HAL_OK)
-    Error_Handler();
-  bus_channel.Channel = ADC_CHANNEL_1;
-  bus_channel.Rank = ADC_REGULAR_RANK_1;
-  bus_channel.SamplingTime = ADC_SAMPLETIME_810CYCLES_5;
-  bus_channel.SingleDiff = ADC_SINGLE_ENDED;
-  bus_channel.OffsetNumber = ADC_OFFSET_NONE;
-  bus_channel.Offset = 0;
-  bus_channel.OffsetSignedSaturation = DISABLE;
-  if (HAL_ADC_ConfigChannel(&hadc3, &bus_channel) != HAL_OK)
-    Error_Handler();
-  if (HAL_ADCEx_Calibration_Start(&hadc3, ADC_CALIB_OFFSET_LINEARITY, ADC_SINGLE_ENDED) != HAL_OK)
-    Error_Handler();
-
-  // 初始化 FOC 控制器
   foc_init();
+  if (!drv8301_init()) foc_emergency_stop(MOTOR_FAULT_SPI);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -158,87 +139,17 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    // 紧急停止
-    foc_set_pwm(0, 0, 0);
     foc_disable_driver();
-    ws2812_set_rgb(255, 0, 0);  // 红色停止
+    ws2812_set_rgb(255, 0, 0);
 
-    // 按 KEY4 启动测试
     uint8_t key4 = HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin);
     if (!key4) {
-      ws2812_set_rgb(0, 255, 0);  // 绿色测试中
-      foc_enable_driver();
-
-      const uint16_t duty = 2000;
-      const uint32_t step_delay_cyc = 3 * 360000UL;  // 3ms
-
-      /*
-       * 六步换相 - 直接操作 CCER 独立控制高侧/低侧
-       *
-       * TIM1_CCER 寄存器:
-       *   CC1E  (bit 0):  CH1 高侧输出使能
-       *   CC1NE (bit 2):  CH1N 低侧输出使能
-       *   CC2E  (bit 4):  CH2 高侧输出使能
-       *   CC2NE (bit 6):  CH2N 低侧输出使能
-       *   CC3E  (bit 8):  CH3 高侧输出使能
-       *   CC3NE (bit 10): CH3N 低侧输出使能
-       *
-       * 六步换相序列:
-       * 步骤1: U+ V-  → UH=ON, VL=ON, 其他OFF
-       * 步骤2: U+ W-  → UH=ON, WL=ON, 其他OFF
-       * 步骤3: V+ W-  → VH=ON, WL=ON, 其他OFF
-       * 步骤4: V+ U-  → VH=ON, UL=ON, 其他OFF
-       * 步骤5: W+ U-  → WH=ON, UL=ON, 其他OFF
-       * 步骤6: W+ V-  → WH=ON, VL=ON, 其他OFF
-       */
-
-      // 先使能 MOE（主输出使能）
-      htim1.Instance->BDTR |= TIM_BDTR_MOE;
-
-      // 设置所有通道为 PWM 模式
-      __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, duty);
-      __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, duty);
-      __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, duty);
-
-      __disable_irq();
-      for (int cycle = 0; cycle < 500; cycle++) {
-        uint32_t start;
-
-        // 步骤1: U+ V-  → UH=ON, VL=ON
-        htim1.Instance->CCER = TIM_CCER_CC1E | TIM_CCER_CC2NE;  // CH1E + CH2NE
-        start = DWT->CYCCNT;
-        while ((DWT->CYCCNT - start) < step_delay_cyc);
-
-        // 步骤2: U+ W-  → UH=ON, WL=ON
-        htim1.Instance->CCER = TIM_CCER_CC1E | TIM_CCER_CC3NE;  // CH1E + CH3NE
-        start = DWT->CYCCNT;
-        while ((DWT->CYCCNT - start) < step_delay_cyc);
-
-        // 步骤3: V+ W-  → VH=ON, WL=ON
-        htim1.Instance->CCER = TIM_CCER_CC2E | TIM_CCER_CC3NE;  // CH2E + CH3NE
-        start = DWT->CYCCNT;
-        while ((DWT->CYCCNT - start) < step_delay_cyc);
-
-        // 步骤4: V+ U-  → VH=ON, UL=ON
-        htim1.Instance->CCER = TIM_CCER_CC2E | TIM_CCER_CC1NE;  // CH2E + CH1NE
-        start = DWT->CYCCNT;
-        while ((DWT->CYCCNT - start) < step_delay_cyc);
-
-        // 步骤5: W+ U-  → WH=ON, UL=ON
-        htim1.Instance->CCER = TIM_CCER_CC3E | TIM_CCER_CC1NE;  // CH3E + CH1NE
-        start = DWT->CYCCNT;
-        while ((DWT->CYCCNT - start) < step_delay_cyc);
-
-        // 步骤6: W+ V-  → WH=ON, VL=ON
-        htim1.Instance->CCER = TIM_CCER_CC3E | TIM_CCER_CC2NE;  // CH3E + CH2NE
-        start = DWT->CYCCNT;
-        while ((DWT->CYCCNT - start) < step_delay_cyc);
+      if (foc_fault_flags() == MOTOR_FAULT_NONE || foc_clear_faults()) {
+        ws2812_set_rgb(0, 255, 0);
+        foc_startup_run();
       }
-      __enable_irq();
-
-      foc_set_pwm(0, 0, 0);
       foc_disable_driver();
-      ws2812_set_rgb(255, 0, 0);  // 红色停止
+      ws2812_set_rgb(255, 0, 0);
       HAL_Delay(1000);
     }
 

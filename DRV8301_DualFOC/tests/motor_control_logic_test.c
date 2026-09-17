@@ -62,11 +62,23 @@ static void test_fault_latch(void)
   assert(motor_fault_latched(&latch) == false);
 }
 
+static void test_current_conversion(void)
+{
+  const float positive = motor_current_from_adc(33768U, 32768U, 3.3f, 65535U, 10.0f, 0.005f);
+  const float negative = motor_current_from_adc(31768U, 32768U, 3.3f, 65535U, 10.0f, 0.005f);
+  assert(fabsf(positive - 1.007f) < 0.01f);
+  assert(fabsf(negative + 1.007f) < 0.01f);
+  assert(motor_current_over_limit(positive, 1.0f) == true);
+  assert(motor_current_over_limit(negative, 1.0f) == true);
+  assert(motor_current_over_limit(0.5f, 1.0f) == false);
+}
+
 int main(void)
 {
   test_spi_frames();
   test_six_step_table();
   test_limits_and_ramp();
   test_fault_latch();
+  test_current_conversion();
   return 0;
 }

@@ -45,5 +45,8 @@ void motor_fault_latch_set(motor_fault_latch_t *latch, motor_fault_t fault);
 bool motor_fault_latched(const motor_fault_latch_t *latch);
 uint32_t motor_fault_flags(const motor_fault_latch_t *latch);
 bool motor_fault_latch_clear(motor_fault_latch_t *latch, bool outputs_disabled, bool fault_inputs_healthy);
+float motor_current_from_adc(uint32_t sample, uint32_t offset, float reference_voltage,
+                             uint32_t full_scale, float amplifier_gain, float shunt_ohms);
+bool motor_current_over_limit(float current, float limit);
 
 #endif

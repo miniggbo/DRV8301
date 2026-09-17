@@ -63,3 +63,17 @@ bool motor_fault_latch_clear(motor_fault_latch_t *latch, bool outputs_disabled, 
   latch->flags = MOTOR_FAULT_NONE;
   return true;
 }
+
+float motor_current_from_adc(uint32_t sample, uint32_t offset, float reference_voltage,
+                             uint32_t full_scale, float amplifier_gain, float shunt_ohms)
+{
+  if (full_scale == 0U || amplifier_gain <= 0.0f || shunt_ohms <= 0.0f) return 0.0f;
+  const int32_t delta = (int32_t)sample - (int32_t)offset;
+  return ((float)delta * reference_voltage / (float)full_scale) / (amplifier_gain * shunt_ohms);
+}
+
+bool motor_current_over_limit(float current, float limit)
+{
+  if (limit <= 0.0f) return true;
+  return current > limit || current < -limit;
+}

@@ -1,162 +1,143 @@
 #include "foc.h"
-#include "drv8301.h"
 #include "tim.h"
-#include <math.h>
 
-// 外部 TIM 句柄
 extern TIM_HandleTypeDef htim1;
 
-// PWM 比较值
-static uint16_t pwm_uh = 0;
-static uint16_t pwm_vh = 0;
-static uint16_t pwm_wh = 0;
+static volatile uint32_t fault_flags;
 
-/**
- * @brief 初始化 FOC 控制器
- */
+static uint32_t high_enable_bit(motor_phase_t phase)
+{
+  static const uint32_t bits[3] = {TIM_CCER_CC1E, TIM_CCER_CC2E, TIM_CCER_CC3E};
+  return bits[phase];
+}
+
+static uint32_t low_enable_bit(motor_phase_t phase)
+{
+  static const uint32_t bits[3] = {TIM_CCER_CC1NE, TIM_CCER_CC2NE, TIM_CCER_CC3NE};
+  return bits[phase];
+}
+
+static void set_phase_compare(motor_phase_t phase, uint16_t compare)
+{
+  static const uint32_t channels[3] = {TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3};
+  __HAL_TIM_SET_COMPARE(&htim1, channels[phase], compare);
+}
+
+static bool fault_inputs_healthy(void)
+{
+  return HAL_GPIO_ReadPin(DRV1_NFAULT_GPIO_Port, DRV1_NFAULT_Pin) == GPIO_PIN_SET &&
+         HAL_GPIO_ReadPin(DRV1_NOCTW_GPIO_Port, DRV1_NOCTW_Pin) == GPIO_PIN_SET;
+}
+
+static void delay_us(uint32_t microseconds)
+{
+  const uint32_t cycles_per_us = SystemCoreClock / 1000000U;
+  const uint32_t start = DWT->CYCCNT;
+  const uint32_t cycles = microseconds * cycles_per_us;
+  while ((DWT->CYCCNT - start) < cycles) {
+    if (fault_flags != MOTOR_FAULT_NONE) break;
+  }
+}
+
 void foc_init(void)
 {
-    // 初始化 PWM 值为 0
-    pwm_uh = 0;
-    pwm_vh = 0;
-    pwm_wh = 0;
-
-    // 设置初始 PWM
-    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, pwm_uh);
-    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, pwm_vh);
-    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, pwm_wh);
-
-    // 启动 TIM1 PWM 输出（高侧和低侧）
-    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
-    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
-    HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
-    HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_1);
-    HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_2);
-    HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_3);
+  fault_flags = MOTOR_FAULT_NONE;
+  CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
+  DWT->CYCCNT = 0U;
+  DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 0U);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 0U);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, 0U);
+  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
+  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
+  HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_1);
+  HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_2);
+  HAL_TIMEx_PWMN_Start(&htim1, TIM_CHANNEL_3);
+  foc_disable_driver();
 }
 
-/**
- * @brief 使能 DRV8301 驱动器
- */
-void foc_enable_driver(void)
+bool foc_enable_driver(void)
 {
-    // DRV8301 EN_GATE 高电平有效
-    HAL_GPIO_WritePin(DRV1_EN_GATE_PORT, DRV1_EN_GATE_PIN, GPIO_PIN_SET);
-
-    // 等待驱动器启动
-    HAL_Delay(10);
+  if (fault_flags != MOTOR_FAULT_NONE || !fault_inputs_healthy()) return false;
+  HAL_GPIO_WritePin(DRV1_EN_GATE_GPIO_Port, DRV1_EN_GATE_Pin, GPIO_PIN_SET);
+  HAL_Delay(10U);
+  if (!fault_inputs_healthy()) {
+    foc_emergency_stop(MOTOR_FAULT_DRIVER);
+    return false;
+  }
+  return true;
 }
 
-/**
- * @brief 禁用 DRV8301 驱动器
- */
 void foc_disable_driver(void)
 {
-    // DRV8301 EN_GATE 低电平禁用
-    HAL_GPIO_WritePin(DRV1_EN_GATE_PORT, DRV1_EN_GATE_PIN, GPIO_PIN_RESET);
+  CLEAR_BIT(htim1.Instance->BDTR, TIM_BDTR_MOE);
+  htim1.Instance->CCER = 0U;
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 0U);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 0U);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, 0U);
+  HAL_GPIO_WritePin(DRV1_EN_GATE_GPIO_Port, DRV1_EN_GATE_Pin, GPIO_PIN_RESET);
 }
 
-/**
- * @brief 设置三相 PWM 占空比
- * @param pwm_uh U相高侧 PWM (0-2999)
- * @param pwm_vh V相高侧 PWM (0-2999)
- * @param pwm_wh W相高侧 PWM (0-2999)
- */
-void foc_set_pwm(uint16_t pwm_uh_val, uint16_t pwm_vh_val, uint16_t pwm_wh_val)
+bool foc_apply_six_step(uint8_t step_index, uint16_t duty)
 {
-    // 限制范围
-    if (pwm_uh_val > PWM_PERIOD) pwm_uh_val = PWM_PERIOD;
-    if (pwm_vh_val > PWM_PERIOD) pwm_vh_val = PWM_PERIOD;
-    if (pwm_wh_val > PWM_PERIOD) pwm_wh_val = PWM_PERIOD;
-
-    pwm_uh = pwm_uh_val;
-    pwm_vh = pwm_vh_val;
-    pwm_wh = pwm_wh_val;
-
-    // 设置 PWM 比较值
-    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, pwm_uh);
-    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, pwm_vh);
-    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, pwm_wh);
+  const motor_six_step_t *step = motor_six_step_get(step_index);
+  if (step == NULL || fault_flags != MOTOR_FAULT_NONE) return false;
+  duty = motor_clamp_duty(duty, PWM_PERIOD);
+  CLEAR_BIT(htim1.Instance->BDTR, TIM_BDTR_MOE);
+  htim1.Instance->CCER = 0U;
+  set_phase_compare(MOTOR_PHASE_U, 0U);
+  set_phase_compare(MOTOR_PHASE_V, 0U);
+  set_phase_compare(MOTOR_PHASE_W, 0U);
+  set_phase_compare(step->pwm_high, duty);
+  htim1.Instance->CCER = high_enable_bit(step->pwm_high) | low_enable_bit(step->low_on);
+  SET_BIT(htim1.Instance->BDTR, TIM_BDTR_MOE);
+  return true;
 }
 
-/**
- * @brief 设置三相电压 (归一化值 0-1)
- * @param vu U相电压 (0-1)
- * @param vv V相电压 (0-1)
- * @param vw W相电压 (0-1)
- */
-void foc_set_voltage(float vu, float vv, float vw)
+bool foc_startup_run(void)
 {
-    // 限制范围
-    if (vu < 0.0f) vu = 0.0f;
-    if (vu > 1.0f) vu = 1.0f;
-    if (vv < 0.0f) vv = 0.0f;
-    if (vv > 1.0f) vv = 1.0f;
-    if (vw < 0.0f) vw = 0.0f;
-    if (vw > 1.0f) vw = 1.0f;
-
-    // 转换为 PWM 值
-    uint16_t pwm_u = (uint16_t)(vu * PWM_PERIOD);
-    uint16_t pwm_v = (uint16_t)(vv * PWM_PERIOD);
-    uint16_t pwm_w = (uint16_t)(vw * PWM_PERIOD);
-
-    foc_set_pwm(pwm_u, pwm_v, pwm_w);
+  if (fault_flags != MOTOR_FAULT_NONE || !fault_inputs_healthy()) return false;
+  if (!foc_apply_six_step(0U, MOTOR_START_DUTY) || !foc_enable_driver()) return false;
+  HAL_Delay(MOTOR_ALIGN_TIME_MS);
+  for (uint32_t i = 0U; i < MOTOR_RAMP_STEPS; ++i) {
+    if (HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin) != GPIO_PIN_RESET) return true;
+    if (!foc_apply_six_step((uint8_t)(i % 6U), MOTOR_START_DUTY)) return false;
+    delay_us(motor_ramp_period_us(i, MOTOR_RAMP_STEPS, MOTOR_RAMP_START_US, MOTOR_RAMP_END_US));
+  }
+  uint8_t step = (uint8_t)(MOTOR_RAMP_STEPS % 6U);
+  while (HAL_GPIO_ReadPin(USER_KEY4_N_GPIO_Port, USER_KEY4_N_Pin) == GPIO_PIN_RESET) {
+    if (!foc_apply_six_step(step, MOTOR_START_DUTY)) return false;
+    delay_us(MOTOR_RAMP_END_US);
+    step = (uint8_t)((step + 1U) % 6U);
+  }
+  return true;
 }
 
-/**
- * @brief 六步换相测试
- * 依次激活6个状态，让电机转动
- *
- * 安全版本：使用低占空比限制电流
- */
-void foc_test_six_step(void)
+void foc_emergency_stop(motor_fault_t fault)
 {
-    // 使用较低的 PWM 占空比限制电流
-    const uint16_t duty = PWM_PERIOD / 4;  // 25% 占空比
+  fault_flags |= (uint32_t)fault;
+  CLEAR_BIT(htim1.Instance->BDTR, TIM_BDTR_MOE);
+  htim1.Instance->CCER = 0U;
+  DRV1_EN_GATE_GPIO_Port->BSRR = (uint32_t)DRV1_EN_GATE_Pin << 16U;
+}
 
-    // 使能驱动器
-    foc_enable_driver();
+bool foc_clear_faults(void)
+{
+  foc_disable_driver();
+  if ((fault_flags & MOTOR_FAULT_SPI) != 0U) return false;
+  if (!fault_inputs_healthy()) return false;
+  fault_flags = MOTOR_FAULT_NONE;
+  return true;
+}
 
-    // 六步换相序列
-    for (int cycle = 0; cycle < 50; cycle++) {
-        // 步骤1: U+ V-
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, duty);  // UH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 0);     // VH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, 0);     // WH
-        HAL_Delay(20);
+uint32_t foc_fault_flags(void)
+{
+  return fault_flags;
+}
 
-        // 步骤2: U+ W-
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, duty);  // UH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 0);     // VH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, 0);     // WH
-        HAL_Delay(20);
-
-        // 步骤3: V+ W-
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 0);     // UH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, duty);  // VH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, 0);     // WH
-        HAL_Delay(20);
-
-        // 步骤4: V+ U-
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 0);     // UH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, duty);  // VH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, 0);     // WH
-        HAL_Delay(20);
-
-        // 步骤5: W+ U-
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 0);     // UH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 0);     // VH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, duty);  // WH
-        HAL_Delay(20);
-
-        // 步骤6: W+ V-
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 0);     // UH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, 0);     // VH
-        __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, duty);  // WH
-        HAL_Delay(20);
-    }
-
-    // 停止
-    foc_set_pwm(0, 0, 0);
-    foc_disable_driver();
+void HAL_GPIO_EXTI_Callback(uint16_t gpio_pin)
+{
+  if (gpio_pin == DRV1_NFAULT_Pin) foc_emergency_stop(MOTOR_FAULT_DRIVER);
+  if (gpio_pin == DRV1_NOCTW_Pin) foc_emergency_stop(MOTOR_FAULT_OCTW);
 }

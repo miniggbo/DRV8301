@@ -1,114 +1,54 @@
 #include "drv8301.h"
 #include "spi.h"
 
-// 外部 SPI 句柄
 extern SPI_HandleTypeDef hspi3;
 
-/**
- * @brief 初始化 DRV8301
- */
-void drv8301_init(void)
+static bool drv8301_transfer(uint16_t tx_word, uint16_t *rx_word)
 {
-    // 初始化片选引脚为高电平（未选中）
-    HAL_GPIO_WritePin(DRV1_NCS_PORT, DRV1_NCS_PIN, GPIO_PIN_SET);
-
-    // 等待 DRV8301 上电
-    HAL_Delay(100);
-
-    // 读取芯片 ID 验证通信
-    uint16_t vendor_id = drv8301_read_register(DRV8301_ADDR_VENDOR);
-    if (vendor_id != 0x0001) {
-        // 通信失败，LED 闪烁提示
-        while (1) {
-            HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_11);
-            HAL_Delay(100);
-        }
-    }
-
-    // 配置控制寄存器 1
-    // 使能栅极驱动器，配置为高侧/低侧独立控制
-    drv8301_write_register(DRV8301_ADDR_CONTROL1, 0x0000);
-
-    // 配置控制寄存器 2
-    // 配置 PWM 模式为独立半桥
-    drv8301_write_register(DRV8301_ADDR_CONTROL2, 0x0000);
-
-    // 配置控制寄存器 3
-    // 配置故障清除
-    drv8301_write_register(DRV8301_ADDR_CONTROL3, 0x0000);
-
-    // 配置过流保护
-    // OCP 跳闸点 = 2V, 延时 = 500ns
-    drv8301_write_register(DRV8301_ADDR_OCP, 0x0000);
-
-    // 配置电流采样放大器
-    // CSA 增益 = 10, 分流电阻 = 0.01Ω
-    drv8301_write_register(DRV8301_ADDR_CSA, 0x0000);
+  uint16_t received = 0U;
+  HAL_GPIO_WritePin(DRV1_NCS_GPIO_Port, DRV1_NCS_Pin, GPIO_PIN_RESET);
+  HAL_StatusTypeDef status = HAL_SPI_TransmitReceive(&hspi3, (uint8_t *)&tx_word,
+                                                     (uint8_t *)&received, 1U, 10U);
+  HAL_GPIO_WritePin(DRV1_NCS_GPIO_Port, DRV1_NCS_Pin, GPIO_PIN_SET);
+  if (rx_word != NULL) *rx_word = received;
+  return status == HAL_OK && (received & 0x8000U) == 0U;
 }
 
-/**
- * @brief 写 DRV8301 寄存器
- * @param addr 寄存器地址
- * @param data 数据
- */
-void drv8301_write_register(uint8_t addr, uint16_t data)
+bool drv8301_read(drv8301_register_t address, uint16_t *data)
 {
-    uint16_t tx_data = DRV8301_WRITE_cmd | (addr << 11) | (data & 0x07FF);
-    uint16_t rx_data;
-
-    // 拉低片选
-    HAL_GPIO_WritePin(DRV1_NCS_PORT, DRV1_NCS_PIN, GPIO_PIN_RESET);
-
-    // 发送数据
-    HAL_SPI_TransmitReceive(&hspi3, (uint8_t *)&tx_data, (uint8_t *)&rx_data, 1, HAL_MAX_DELAY);
-
-    // 拉高片选
-    HAL_GPIO_WritePin(DRV1_NCS_PORT, DRV1_NCS_PIN, GPIO_PIN_SET);
-
-    // 等待 SPI 完成
-    HAL_Delay(1);
+  if (data == NULL) return false;
+  uint16_t response;
+  if (!drv8301_transfer(drv8301_make_read_frame((uint8_t)address), &response)) return false;
+  if (((response >> 11) & 0x0FU) != (uint16_t)address) return false;
+  *data = response & 0x07FFU;
+  return true;
 }
 
-/**
- * @brief 读 DRV8301 寄存器
- * @param addr 寄存器地址
- * @return 寄存器值
- */
-uint16_t drv8301_read_register(uint8_t addr)
+bool drv8301_write(drv8301_register_t address, uint16_t data)
 {
-    uint16_t tx_data = DRV8301_READ_cmd | (addr << 11);
-    uint16_t rx_data;
-
-    // 拉低片选
-    HAL_GPIO_WritePin(DRV1_NCS_PORT, DRV1_NCS_PIN, GPIO_PIN_RESET);
-
-    // 发送地址，接收数据
-    HAL_SPI_TransmitReceive(&hspi3, (uint8_t *)&tx_data, (uint8_t *)&rx_data, 1, HAL_MAX_DELAY);
-
-    // 拉高片选
-    HAL_GPIO_WritePin(DRV1_NCS_PORT, DRV1_NCS_PIN, GPIO_PIN_SET);
-
-    return rx_data & 0x07FF;
+  if (address != DRV8301_REG_CONTROL1 && address != DRV8301_REG_CONTROL2) return false;
+  return drv8301_transfer(drv8301_make_write_frame((uint8_t)address, data), NULL);
 }
 
-/**
- * @brief 使能 DRV8301
- */
-void drv8301_enable(void)
+bool drv8301_read_status(uint16_t *status1, uint16_t *status2)
 {
-    // 清除故障状态
-    uint16_t ctrl3 = drv8301_read_register(DRV8301_ADDR_CONTROL3);
-    ctrl3 |= 0x0008;  // 设置 CLRFLT 位
-    drv8301_write_register(DRV8301_ADDR_CONTROL3, ctrl3);
-
-    // 等待清除完成
-    HAL_Delay(10);
+  return drv8301_read(DRV8301_REG_STATUS1, status1) &&
+         drv8301_read(DRV8301_REG_STATUS2, status2);
 }
 
-/**
- * @brief 禁用 DRV8301
- */
-void drv8301_disable(void)
+bool drv8301_init(void)
 {
-    // 无特殊操作，通过 EN_GATE 引脚控制
+  uint16_t status2;
+  uint16_t control1;
+  uint16_t control2;
+  HAL_GPIO_WritePin(DRV1_EN_GATE_GPIO_Port, DRV1_EN_GATE_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(DRV1_NCS_GPIO_Port, DRV1_NCS_Pin, GPIO_PIN_SET);
+  HAL_Delay(100U);
+  if (!drv8301_read(DRV8301_REG_STATUS2, &status2)) return false;
+  if ((status2 & DRV8301_STATUS2_DEVICE_ID_MASK) != DRV8301_DEVICE_ID) return false;
+  if (!drv8301_write(DRV8301_REG_CONTROL1, DRV8301_CONTROL1_SAFE)) return false;
+  if (!drv8301_write(DRV8301_REG_CONTROL2, DRV8301_CONTROL2_GAIN_10)) return false;
+  if (!drv8301_read(DRV8301_REG_CONTROL1, &control1)) return false;
+  if (!drv8301_read(DRV8301_REG_CONTROL2, &control2)) return false;
+  return control1 == DRV8301_CONTROL1_SAFE && control2 == DRV8301_CONTROL2_GAIN_10;
 }
