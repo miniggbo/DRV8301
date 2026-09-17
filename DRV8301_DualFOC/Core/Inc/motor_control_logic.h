@@ -37,6 +37,7 @@ typedef struct {
 
 uint16_t drv8301_make_read_frame(uint8_t address);
 uint16_t drv8301_make_write_frame(uint8_t address, uint16_t data);
+bool drv8301_response_valid(uint8_t address, uint16_t response);
 const motor_six_step_t *motor_six_step_get(uint8_t index);
 uint16_t motor_clamp_duty(uint16_t duty, uint16_t period);
 uint32_t motor_ramp_period_us(uint32_t index, uint32_t steps, uint32_t start_us, uint32_t end_us);

@@ -19,6 +19,12 @@ uint16_t drv8301_make_write_frame(uint8_t address, uint16_t data)
   return (uint16_t)(((uint16_t)(address & 0x0FU) << 11) | (data & 0x07FFU));
 }
 
+bool drv8301_response_valid(uint8_t address, uint16_t response)
+{
+  return (response & 0x8000U) == 0U &&
+         ((response >> 11) & 0x0FU) == (uint16_t)(address & 0x0FU);
+}
+
 const motor_six_step_t *motor_six_step_get(uint8_t index)
 {
   return index < 6U ? &six_steps[index] : 0;

@@ -11,15 +11,16 @@ static bool drv8301_transfer(uint16_t tx_word, uint16_t *rx_word)
                                                      (uint8_t *)&received, 1U, 10U);
   HAL_GPIO_WritePin(DRV1_NCS_GPIO_Port, DRV1_NCS_Pin, GPIO_PIN_SET);
   if (rx_word != NULL) *rx_word = received;
-  return status == HAL_OK && (received & 0x8000U) == 0U;
+  return status == HAL_OK;
 }
 
 bool drv8301_read(drv8301_register_t address, uint16_t *data)
 {
   if (data == NULL) return false;
   uint16_t response;
-  if (!drv8301_transfer(drv8301_make_read_frame((uint8_t)address), &response)) return false;
-  if (((response >> 11) & 0x0FU) != (uint16_t)address) return false;
+  const uint16_t command = drv8301_make_read_frame((uint8_t)address);
+  if (!drv8301_transfer(command, NULL) || !drv8301_transfer(command, &response)) return false;
+  if (!drv8301_response_valid((uint8_t)address, response)) return false;
   *data = response & 0x07FFU;
   return true;
 }
@@ -27,7 +28,10 @@ bool drv8301_read(drv8301_register_t address, uint16_t *data)
 bool drv8301_write(drv8301_register_t address, uint16_t data)
 {
   if (address != DRV8301_REG_CONTROL1 && address != DRV8301_REG_CONTROL2) return false;
-  return drv8301_transfer(drv8301_make_write_frame((uint8_t)address, data), NULL);
+  uint16_t response;
+  return drv8301_transfer(drv8301_make_write_frame((uint8_t)address, data), NULL) &&
+         drv8301_transfer(drv8301_make_read_frame(DRV8301_REG_STATUS1), &response) &&
+         drv8301_response_valid(DRV8301_REG_STATUS1, response);
 }
 
 bool drv8301_read_status(uint16_t *status1, uint16_t *status2)

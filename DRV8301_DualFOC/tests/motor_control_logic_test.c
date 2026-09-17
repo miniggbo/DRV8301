@@ -11,6 +11,9 @@ static void test_spi_frames(void)
   assert(DRV8301_REG_CONTROL2 == 3U);
   assert(drv8301_make_read_frame(DRV8301_REG_CONTROL1) == 0x9000U);
   assert(drv8301_make_write_frame(DRV8301_REG_CONTROL1, 0x0155U) == 0x1155U);
+  assert(drv8301_response_valid(DRV8301_REG_CONTROL1, 0x1000U));
+  assert(!drv8301_response_valid(DRV8301_REG_CONTROL1, 0x9000U));
+  assert(!drv8301_response_valid(DRV8301_REG_CONTROL1, 0x0800U));
 }
 
 static void test_six_step_table(void)
