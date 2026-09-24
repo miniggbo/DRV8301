@@ -1,3 +1,5 @@
 .worktrees/
 DRV8301_DualFOC/build/
 tmp/
+docs/*.png
+picture/

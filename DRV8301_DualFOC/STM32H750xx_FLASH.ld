@@ -233,6 +233,12 @@ SECTIONS
     . = ALIGN(32);
   } >RAM_D2
 
+  .bdma_buffer (NOLOAD) : ALIGN(32)
+  {
+    *(.bdma_buffer)
+    . = ALIGN(32);
+  } >RAM_D3
+
   PROVIDE( __bss_start = __tbss_start );
   PROVIDE( __bss_size = __bss_end - __bss_start );
 
