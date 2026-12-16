@@ -1,0 +1,575 @@
+{
+  "record_anchor_period": 99936,
+  "anchored_flux_ab_mwb": [
+    0.818225962575525,
+    1.0000000474974513
+  ],
+  "real_tail_frames": 128,
+  "recorded_angle_advance_deg": 14.183349609375004,
+  "real_tail_locked_input": [
+    {
+      "candidate": "分轴限幅",
+      "angle_advance_deg": 14.18366891902274,
+      "local_ehz_range": [
+        3.5949680127078127,
+        9.221578272271204
+      ],
+      "minimum_angle_step_counts": 8.158554245840616,
+      "below_one_count_intervals": 0,
+      "acted_frames": 127,
+      "flux_norm_mwb_range": [
+        1.1043438113537747,
+        1.2920889368876856
+      ],
+      "replay_angle_max_abs_deg": 0.007802952224622671
+    },
+    {
+      "candidate": "圆形限幅1.0mWb",
+      "angle_advance_deg": 29.70160802638471,
+      "local_ehz_range": [
+        11.94044466557425,
+        13.91878161010477
+      ],
+      "minimum_angle_step_counts": 29.951334475821938,
+      "below_one_count_intervals": 0,
+      "acted_frames": 127,
+      "flux_norm_mwb_range": [
+        0.9999999999999998,
+        1.2920889368876856
+      ]
+    },
+    {
+      "candidate": "圆形限幅1.414mWb",
+      "angle_advance_deg": 22.162597132996144,
+      "local_ehz_range": [
+        9.155364335631678,
+        10.382372932007728
+      ],
+      "minimum_angle_step_counts": 28.35524163150421,
+      "below_one_count_intervals": 0,
+      "acted_frames": 68,
+      "flux_norm_mwb_range": [
+        1.2920889368876856,
+        1.4142135623730954
+      ]
+    },
+    {
+      "candidate": "径向校正100/s",
+      "angle_advance_deg": 25.075869131106014,
+      "local_ehz_range": [
+        9.595825597428066,
+        12.1814922358168
+      ],
+      "minimum_angle_step_counts": 29.27247091626729,
+      "below_one_count_intervals": 0,
+      "acted_frames": 127,
+      "flux_norm_mwb_range": [
+        1.1783561934475983,
+        1.2920889368876856
+      ]
+    },
+    {
+      "candidate": "径向校正300/s",
+      "angle_advance_deg": 27.391388370137904,
+      "local_ehz_range": [
+        10.216905956864508,
+        13.296674102921225
+      ],
+      "minimum_angle_step_counts": 29.85951230334606,
+      "below_one_count_intervals": 0,
+      "acted_frames": 127,
+      "flux_norm_mwb_range": [
+        1.06570957217721,
+        1.2920889368876856
+      ]
+    }
+  ],
+  "synthetic_5ehz_second_cycle_metrics": {
+    "理想输入": [
+      {
+        "candidate": "分轴限幅",
+        "angle_advance_deg": 720.0000000000001,
+        "local_ehz_range": [
+          5.00000000000024,
+          5.000000000000946
+        ],
+        "minimum_angle_step_counts": 16.383999999971188,
+        "below_one_count_intervals": 0,
+        "acted_frames": 8,
+        "flux_norm_mwb_range": [
+          0.9999999999999987,
+          1.0000000000000029
+        ],
+        "phase_rmse_deg": 7.07062414885707e-14,
+        "phase_max_abs_deg": 1.0177774980683254e-13,
+        "speed_mae_ehz": 5.509950273818731e-13,
+        "mean_speed_ehz": 5.0000000000005524
+      },
+      {
+        "candidate": "圆形限幅1.0mWb",
+        "angle_advance_deg": 720.0000000000005,
+        "local_ehz_range": [
+          5.00000000000024,
+          5.000000000000946
+        ],
+        "minimum_angle_step_counts": 16.383999999971188,
+        "below_one_count_intervals": 0,
+        "acted_frames": 183,
+        "flux_norm_mwb_range": [
+          0.9999999999999987,
+          1.0
+        ],
+        "phase_rmse_deg": 2.511328595826159e-13,
+        "phase_max_abs_deg": 4.0711099922733015e-13,
+        "speed_mae_ehz": 5.545399694995012e-13,
+        "mean_speed_ehz": 5.000000000000555
+      },
+      {
+        "candidate": "圆形限幅1.414mWb",
+        "angle_advance_deg": 720.0,
+        "local_ehz_range": [
+          5.00000000000024,
+          5.000000000000946
+        ],
+        "minimum_angle_step_counts": 16.383999999971188,
+        "below_one_count_intervals": 0,
+        "acted_frames": 0,
+        "flux_norm_mwb_range": [
+          0.9999999999999974,
+          1.0000000000000027
+        ],
+        "phase_rmse_deg": 8.601574781160054e-14,
+        "phase_max_abs_deg": 1.526666247102488e-13,
+        "speed_mae_ehz": 5.495899291219075e-13,
+        "mean_speed_ehz": 5.000000000000549
+      },
+      {
+        "candidate": "径向校正100/s",
+        "angle_advance_deg": 720.0,
+        "local_ehz_range": [
+          5.00000000000024,
+          5.000000000000946
+        ],
+        "minimum_angle_step_counts": 16.383999999971188,
+        "below_one_count_intervals": 0,
+        "acted_frames": 0,
+        "flux_norm_mwb_range": [
+          0.9999999999999974,
+          1.0000000000000027
+        ],
+        "phase_rmse_deg": 8.601574781160054e-14,
+        "phase_max_abs_deg": 1.526666247102488e-13,
+        "speed_mae_ehz": 5.495899291219075e-13,
+        "mean_speed_ehz": 5.000000000000549
+      },
+      {
+        "candidate": "径向校正300/s",
+        "angle_advance_deg": 720.0,
+        "local_ehz_range": [
+          5.00000000000024,
+          5.000000000000946
+        ],
+        "minimum_angle_step_counts": 16.383999999971188,
+        "below_one_count_intervals": 0,
+        "acted_frames": 13,
+        "flux_norm_mwb_range": [
+          0.9999999999999982,
+          1.0000000000000018
+        ],
+        "phase_rmse_deg": 5.703755316543902e-14,
+        "phase_max_abs_deg": 1.0177774980683254e-13,
+        "speed_mae_ehz": 5.495957022816356e-13,
+        "mean_speed_ehz": 5.000000000000549
+      }
+    ],
+    "10mV固定偏差": [
+      {
+        "candidate": "分轴限幅",
+        "angle_advance_deg": 765.0,
+        "local_ehz_range": [
+          0.0,
+          43.80820421572565
+        ],
+        "minimum_angle_step_counts": 0.0,
+        "below_one_count_intervals": 287,
+        "acted_frames": 3761,
+        "flux_norm_mwb_range": [
+          0.10984250361136695,
+          1.4142135623730951
+        ],
+        "phase_rmse_deg": 46.44829437726274,
+        "phase_max_abs_deg": 81.37748582380299,
+        "speed_mae_ehz": 3.449825868300275,
+        "mean_speed_ehz": 5.000000000000552
+      },
+      {
+        "candidate": "圆形限幅1.0mWb",
+        "angle_advance_deg": 761.6589852063901,
+        "local_ehz_range": [
+          3.3854939759586276,
+          11.466892851844925
+        ],
+        "minimum_angle_step_counts": 11.093521200888285,
+        "below_one_count_intervals": 0,
+        "acted_frames": 4486,
+        "flux_norm_mwb_range": [
+          0.2804111389905008,
+          1.0000000000000002
+        ],
+        "phase_rmse_deg": 30.25697639714088,
+        "phase_max_abs_deg": 49.05535394414376,
+        "speed_mae_ehz": 1.730173652291527,
+        "mean_speed_ehz": 4.947116610310939
+      },
+      {
+        "candidate": "圆形限幅1.414mWb",
+        "angle_advance_deg": 45.10217669047198,
+        "local_ehz_range": [
+          -54.4955878030078,
+          2.904067274290122
+        ],
+        "minimum_angle_step_counts": -183.75258948953206,
+        "below_one_count_intervals": 84,
+        "acted_frames": 2827,
+        "flux_norm_mwb_range": [
+          0.09960533354918438,
+          1.4142135623730956
+        ],
+        "phase_rmse_deg": 61.615757919725276,
+        "phase_max_abs_deg": 179.96365992841808,
+        "speed_mae_ehz": 4.980120168359623,
+        "mean_speed_ehz": 0.01987983164037678
+      },
+      {
+        "candidate": "径向校正100/s",
+        "angle_advance_deg": 376.6426342632142,
+        "local_ehz_range": [
+          -1.2031107270933579,
+          6.684888244497305
+        ],
+        "minimum_angle_step_counts": -3.493341208892257,
+        "below_one_count_intervals": 92,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.7198314251023368,
+          1.1541383215324124
+        ],
+        "phase_rmse_deg": 30.54305867778905,
+        "phase_max_abs_deg": 92.44009004808893,
+        "speed_mae_ehz": 1.8520026818120414,
+        "mean_speed_ehz": 3.9203511299556633
+      },
+      {
+        "candidate": "径向校正300/s",
+        "angle_advance_deg": 376.06558629591837,
+        "local_ehz_range": [
+          -1.8863605155660728,
+          6.565828626409853
+        ],
+        "minimum_angle_step_counts": -5.638530957622312,
+        "below_one_count_intervals": 85,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.9327660412702169,
+          1.0572281378714683
+        ],
+        "phase_rmse_deg": 32.10902276299525,
+        "phase_max_abs_deg": 97.92917955811652,
+        "speed_mae_ehz": 1.8692599532397507,
+        "mean_speed_ehz": 3.8323172662024425
+      }
+    ],
+    "20mV固定偏差": [
+      {
+        "candidate": "分轴限幅",
+        "angle_advance_deg": 45.0,
+        "local_ehz_range": [
+          -7.208445371625347,
+          2.8900181996072902
+        ],
+        "minimum_angle_step_counts": -23.644351622338334,
+        "below_one_count_intervals": 1049,
+        "acted_frames": 5179,
+        "flux_norm_mwb_range": [
+          0.5958858811412905,
+          1.4142135623730951
+        ],
+        "phase_rmse_deg": 88.91242716196832,
+        "phase_max_abs_deg": 179.96453600375938,
+        "speed_mae_ehz": 5.0,
+        "mean_speed_ehz": 0.0
+      },
+      {
+        "candidate": "圆形限幅1.0mWb",
+        "angle_advance_deg": 55.02732453644817,
+        "local_ehz_range": [
+          -23.52975498363712,
+          2.755004256745966
+        ],
+        "minimum_angle_step_counts": -77.5595773733733,
+        "below_one_count_intervals": 150,
+        "acted_frames": 5142,
+        "flux_norm_mwb_range": [
+          0.23281750009255617,
+          1.0000000000000002
+        ],
+        "phase_rmse_deg": 72.9847349118169,
+        "phase_max_abs_deg": 179.9110448621417,
+        "speed_mae_ehz": 5.001675097680314,
+        "mean_speed_ehz": -0.0016750976803143658
+      },
+      {
+        "candidate": "圆形限幅1.414mWb",
+        "angle_advance_deg": 52.32518768355583,
+        "local_ehz_range": [
+          -7.600531976741387,
+          2.400678716090545
+        ],
+        "minimum_angle_step_counts": -24.929075583292875,
+        "below_one_count_intervals": 228,
+        "acted_frames": 4510,
+        "flux_norm_mwb_range": [
+          0.735090567853799,
+          1.4142135623730954
+        ],
+        "phase_rmse_deg": 82.01033318717926,
+        "phase_max_abs_deg": 179.91839963431255,
+        "speed_mae_ehz": 4.984527885288217,
+        "mean_speed_ehz": 0.015472114711783775
+      },
+      {
+        "candidate": "径向校正100/s",
+        "angle_advance_deg": 57.11098006401378,
+        "local_ehz_range": [
+          -6.649002803521762,
+          2.530529542405431
+        ],
+        "minimum_angle_step_counts": -21.798725102429643,
+        "below_one_count_intervals": 184,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.8553676090427569,
+          1.1922238229574857
+        ],
+        "phase_rmse_deg": 81.08482113230107,
+        "phase_max_abs_deg": 179.94984651174593,
+        "speed_mae_ehz": 4.974101317650716,
+        "mean_speed_ehz": 0.025898682349283945
+      },
+      {
+        "candidate": "径向校正300/s",
+        "angle_advance_deg": 58.67201356940171,
+        "local_ehz_range": [
+          -6.542115246865616,
+          2.56997794139288
+        ],
+        "minimum_angle_step_counts": -21.446980553224783,
+        "below_one_count_intervals": 181,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.9553775292916534,
+          1.0739280866045247
+        ],
+        "phase_rmse_deg": 80.67668323385735,
+        "phase_max_abs_deg": 179.9094648299635,
+        "speed_mae_ehz": 4.973805166426763,
+        "mean_speed_ehz": 0.026194833573237247
+      }
+    ],
+    "磁链初态偏差": [
+      {
+        "candidate": "分轴限幅",
+        "angle_advance_deg": 699.9464771704213,
+        "local_ehz_range": [
+          4.999994026633358,
+          5.000000000000946
+        ],
+        "minimum_angle_step_counts": 16.383999999971188,
+        "below_one_count_intervals": 0,
+        "acted_frames": 634,
+        "flux_norm_mwb_range": [
+          0.9999987662997059,
+          1.3010741907591479
+        ],
+        "phase_rmse_deg": 7.07062414885707e-14,
+        "phase_max_abs_deg": 1.0177774980683254e-13,
+        "speed_mae_ehz": 2.3898581134274012e-08,
+        "mean_speed_ehz": 4.9999999761025125
+      },
+      {
+        "candidate": "圆形限幅1.0mWb",
+        "angle_advance_deg": 706.1869915088693,
+        "local_ehz_range": [
+          4.929969728584089,
+          4.969864517142543
+        ],
+        "minimum_angle_step_counts": 16.155454695364465,
+        "below_one_count_intervals": 0,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.9999999999999998,
+          1.3
+        ],
+        "phase_rmse_deg": 7.716156413407917,
+        "phase_max_abs_deg": 9.536301801480311,
+        "speed_mae_ehz": 0.04594664537749587,
+        "mean_speed_ehz": 4.954053354622504
+      },
+      {
+        "candidate": "圆形限幅1.414mWb",
+        "angle_advance_deg": 718.1664865760526,
+        "local_ehz_range": [
+          3.5355790640794367,
+          8.534000670346206
+        ],
+        "minimum_angle_step_counts": 11.585238046617652,
+        "below_one_count_intervals": 0,
+        "acted_frames": 495,
+        "flux_norm_mwb_range": [
+          0.5857864378218116,
+          1.4142135623730954
+        ],
+        "phase_rmse_deg": 17.167439475574724,
+        "phase_max_abs_deg": 24.46980024633979,
+        "speed_mae_ehz": 1.3592808609467308,
+        "mean_speed_ehz": 5.000000000000552
+      },
+      {
+        "candidate": "径向校正100/s",
+        "angle_advance_deg": 701.3603059885309,
+        "local_ehz_range": [
+          4.925343297418944,
+          4.9787751228939445
+        ],
+        "minimum_angle_step_counts": 16.14071541919255,
+        "below_one_count_intervals": 0,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          1.0039178677279648,
+          1.3
+        ],
+        "phase_rmse_deg": 2.729513593007332,
+        "phase_max_abs_deg": 4.3874104469664745,
+        "speed_mae_ehz": 0.04152501886294472,
+        "mean_speed_ehz": 4.958474981137055
+      },
+      {
+        "candidate": "径向校正300/s",
+        "angle_advance_deg": 703.9645630007844,
+        "local_ehz_range": [
+          4.924374294882341,
+          4.969677782385379
+        ],
+        "minimum_angle_step_counts": 16.137267157502418,
+        "below_one_count_intervals": 0,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          1.0035546099302255,
+          1.3
+        ],
+        "phase_rmse_deg": 5.570479467097641,
+        "phase_max_abs_deg": 7.468381964054396,
+        "speed_mae_ehz": 0.04811490652323785,
+        "mean_speed_ehz": 4.951885093476762
+      }
+    ],
+    "初态偏差加10mV": [
+      {
+        "candidate": "分轴限幅",
+        "angle_advance_deg": 744.9464771704213,
+        "local_ehz_range": [
+          0.0,
+          43.80820421572565
+        ],
+        "minimum_angle_step_counts": 0.0,
+        "below_one_count_intervals": 287,
+        "acted_frames": 4035,
+        "flux_norm_mwb_range": [
+          0.10984250361136695,
+          1.4142135623730951
+        ],
+        "phase_rmse_deg": 46.44829437726274,
+        "phase_max_abs_deg": 81.37748582380299,
+        "speed_mae_ehz": 3.449825868300275,
+        "mean_speed_ehz": 5.000000000000552
+      },
+      {
+        "candidate": "圆形限幅1.0mWb",
+        "angle_advance_deg": 741.7314758400738,
+        "local_ehz_range": [
+          3.3937982872050103,
+          11.593025854521679
+        ],
+        "minimum_angle_step_counts": 11.120727365803763,
+        "below_one_count_intervals": 0,
+        "acted_frames": 4542,
+        "flux_norm_mwb_range": [
+          0.3905321836395696,
+          1.3
+        ],
+        "phase_rmse_deg": 30.144268585131353,
+        "phase_max_abs_deg": 49.43618167230383,
+        "speed_mae_ehz": 1.7244139923465474,
+        "mean_speed_ehz": 4.973436723812622
+      },
+      {
+        "candidate": "圆形限幅1.414mWb",
+        "angle_advance_deg": 25.052237091722983,
+        "local_ehz_range": [
+          -56.265784660910995,
+          2.8869440523071073
+        ],
+        "minimum_angle_step_counts": -190.06715319337064,
+        "below_one_count_intervals": 83,
+        "acted_frames": 3631,
+        "flux_norm_mwb_range": [
+          0.09640869202220644,
+          1.4142135623730954
+        ],
+        "phase_rmse_deg": 61.408112254067845,
+        "phase_max_abs_deg": 179.53654912952146,
+        "speed_mae_ehz": 4.988789266668999,
+        "mean_speed_ehz": 0.011210733331001393
+      },
+      {
+        "candidate": "径向校正100/s",
+        "angle_advance_deg": 378.83225174300907,
+        "local_ehz_range": [
+          -3.7431264570013507,
+          4.070382394879455
+        ],
+        "minimum_angle_step_counts": -12.270999512827295,
+        "below_one_count_intervals": 152,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.6828845138155498,
+          1.3
+        ],
+        "phase_rmse_deg": 96.47576212256013,
+        "phase_max_abs_deg": 179.99842282362704,
+        "speed_mae_ehz": 3.4493494932692528,
+        "mean_speed_ehz": 1.550650506730747
+      },
+      {
+        "candidate": "径向校正300/s",
+        "angle_advance_deg": 371.666888170036,
+        "local_ehz_range": [
+          -5.8872407953627475,
+          5.969096110661862
+        ],
+        "minimum_angle_step_counts": -19.299997972188468,
+        "below_one_count_intervals": 85,
+        "acted_frames": 8000,
+        "flux_norm_mwb_range": [
+          0.9245211979746077,
+          1.3
+        ],
+        "phase_rmse_deg": 72.20936527318243,
+        "phase_max_abs_deg": 179.955215765779,
+        "speed_mae_ehz": 3.1935742286611415,
+        "mean_speed_ehz": 2.2118314172014175
+      }
+    ]
+  },
+  "note": "实机末窗使用已保存的模型电压与电流，圆形/径向校正为主机反事实，未读取实际端电压。合成周期有已知真实磁链角，固定电压偏差为假设。"
+}

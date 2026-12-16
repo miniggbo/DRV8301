@@ -1,0 +1,94 @@
+{
+  "saved_flux_points": 512,
+  "span_ms": 408.8,
+  "matched_dense": 8,
+  "qualified_points": 195,
+  "all_reported_ehz": [
+    -0.019074082374572754,
+    15.974044799804688
+  ],
+  "qualified_reported_ehz": [
+    5.006946563720703,
+    15.974044799804688
+  ],
+  "qualified_points_within_1ehz_of_command": 11,
+  "observer_angle_advance_per_nominal_cycle_deg": [
+    361.69189453125,
+    357.6104736328125
+  ],
+  "observer_ehz_per_nominal_cycle": [
+    5.02349853515625,
+    4.9668121337890625
+  ],
+  "per_nominal_cycle": [
+    {
+      "valid_points": 93,
+      "reported_ehz": [
+        0.0,
+        15.974044799804688
+      ],
+      "qualified_ehz": [
+        5.006946563720703,
+        15.974044799804688
+      ],
+      "alpha_clamp_points": 143,
+      "beta_clamp_points": 117,
+      "both_clamp_points": 48
+    },
+    {
+      "valid_points": 97,
+      "reported_ehz": [
+        -0.019074082374572754,
+        14.505386352539062
+      ],
+      "qualified_ehz": [
+        5.22613525390625,
+        14.505386352539062
+      ],
+      "alpha_clamp_points": 126,
+      "beta_clamp_points": 129,
+      "both_clamp_points": 27
+    }
+  ],
+  "repeated_speed_rmse_ehz": 1.652910752148278,
+  "repeated_angle_delta_deg": [
+    -8.074951171875,
+    16.776123046875
+  ],
+  "repeated_angle_delta_rms_deg": 6.94421191908778,
+  "matched_clamp_state_pairs": 203,
+  "total_cycle_comparison_pairs": 250,
+  "clamp_segments_ms": {
+    "alpha": [
+      53.6,
+      60.800000000000004,
+      48.800000000000004,
+      52.0
+    ],
+    "beta": [
+      18.400000000000002,
+      33.6,
+      14.4,
+      18.400000000000002,
+      8.8,
+      48.800000000000004,
+      2.4000000000000004,
+      44.800000000000004,
+      7.2,
+      8.0
+    ]
+  },
+  "math_max_cycles": 5707,
+  "irq_budget_cycles": 6000,
+  "note": "每隔16帧取一个点。跨周期对齐使用5电Hz指令而非实测转子相位；等于限幅值的点属于采样点统计。",
+  "double_clamp_adjacent_intervals": 68,
+  "double_clamp_zero_angle_intervals": 68,
+  "longest_double_clamp_plateau_ms": 15.200000000000001,
+  "non_double_clamp_instantaneous_ehz_range": [
+    -0.03814935699106194,
+    15.98358154296875
+  ],
+  "rotor_observation": "持续朝一个方向转动",
+  "rotor_angle_measured": false,
+  "scope_voltage_received": false
+}

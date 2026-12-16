@@ -1,0 +1,61 @@
+{
+  "input_bias_ab_mv": [
+    6.0,
+    8.0
+  ],
+  "synthetic_checks": [
+    {
+      "true_ehz": 4.5,
+      "assumed_window_ms": 200.0,
+      "bias_estimate_ab_mv": [
+        5.045084971874736,
+        5.061073738537632
+      ],
+      "bias_error_mv": 3.0901699437494767,
+      "second_cycle_phase_max_deg": 179.74903253036078
+    },
+    {
+      "true_ehz": 4.9,
+      "assumed_window_ms": 200.0,
+      "bias_estimate_ab_mv": [
+        5.960573506572404,
+        7.373333832178494
+      ],
+      "bias_error_mv": 0.6279051952931181,
+      "second_cycle_phase_max_deg": 14.515049631899732
+    },
+    {
+      "true_ehz": 5,
+      "assumed_window_ms": 200.0,
+      "bias_estimate_ab_mv": [
+        5.999999999999985,
+        7.999999999999971
+      ],
+      "bias_error_mv": 3.3368072301211385e-14,
+      "second_cycle_phase_max_deg": 1.2416885476433569e-11
+    },
+    {
+      "true_ehz": 5.1,
+      "assumed_window_ms": 200.0,
+      "bias_estimate_ab_mv": [
+        5.9605735065724215,
+        8.626666167821536
+      ],
+      "bias_error_mv": 0.6279051952931464,
+      "second_cycle_phase_max_deg": 14.515049631900037
+    },
+    {
+      "true_ehz": 5.5,
+      "assumed_window_ms": 200.0,
+      "bias_estimate_ab_mv": [
+        5.045084971874732,
+        10.938926261462361
+      ],
+      "bias_error_mv": 3.0901699437494723,
+      "second_cycle_phase_max_deg": 90.0000000000058
+    }
+  ],
+  "actual_voltage_input_window_ms": 6.4,
+  "actual_required_voltage_input_window_ms": 200,
+  "note": "电压指已扣 RI 与 LΔI/dt 的积分输入。仅用理想磁链和固定电压偏差验证周期均值。加减速、非周期误差、初值误差与实机转速均未知。"
+}

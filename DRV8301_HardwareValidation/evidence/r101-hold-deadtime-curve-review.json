@@ -1,0 +1,273 @@
+{
+  "frozen_phase_current_a": [
+    0.14900000393390656,
+    -0.06300000101327896,
+    -0.0860000029206276
+  ],
+  "steady_min_max_abs_phase_ma": [
+    359,
+    357,
+    356
+  ],
+  "steady_min_abs_single_phase_ma": [
+    95,
+    103,
+    89
+  ],
+  "methods": {
+    "baseline": {
+      "frozen_vab_mv": [
+        -37.19113859205025,
+        -11.168611549587009
+      ],
+      "frozen_nominal_slope_ehz": -30.707459282918304,
+      "illustrative_perturbation_slope_ehz": [
+        -32.598875805828946,
+        -28.644707100887455
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        }
+      }
+    },
+    "phase_current_power_2": {
+      "frozen_vab_mv": [
+        -4.331695583446038,
+        -9.183644781957993
+      ],
+      "frozen_nominal_slope_ehz": -11.671509581702873,
+      "illustrative_perturbation_slope_ehz": [
+        -12.224802799973038,
+        -11.09175577575944
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 29.120047606303082,
+          "max_vw_mv": 29.320879711983224,
+          "avg_uv_mv": 1.419637895224305
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 14.878045938508036,
+          "max_vw_mv": 29.171357629299564,
+          "avg_uv_mv": 1.5691255445644374
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 29.198405525322155,
+          "max_vw_mv": 29.367537568367787,
+          "avg_uv_mv": 1.743744287700511
+        }
+      }
+    },
+    "phase_current_power_3": {
+      "frozen_vab_mv": [
+        13.505389918542665,
+        -6.650476725072733
+      ],
+      "frozen_nominal_slope_ehz": -0.5731136947904677,
+      "illustrative_perturbation_slope_ehz": [
+        -1.6567877106138476,
+        0.5772887099994385
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 44.84487331370675,
+          "max_vw_mv": 44.84487331370675,
+          "avg_uv_mv": 2.747591267155298
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 27.524384986239863,
+          "max_vw_mv": 45.033426430161406,
+          "avg_uv_mv": 3.072082806851031
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 44.96554450899611,
+          "max_vw_mv": 44.97063574165106,
+          "avg_uv_mv": 3.3486371479183967
+        }
+      }
+    },
+    "peak_0.15_0.3_0.35": {
+      "frozen_vab_mv": [
+        19.58233741421811,
+        -6.108891947700411
+      ],
+      "frozen_nominal_slope_ehz": 3.039063338540915,
+      "illustrative_perturbation_slope_ehz": [
+        1.6891053462808454,
+        4.4282588714517335
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        }
+      }
+    },
+    "peak_0.16_0.32_0.4": {
+      "frozen_vab_mv": [
+        15.2151469521975,
+        -6.498101147845298
+      ],
+      "frozen_nominal_slope_ehz": 0.4431769830441949,
+      "illustrative_perturbation_slope_ehz": [
+        -0.7154163737782845,
+        1.6607641431217899
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        }
+      }
+    },
+    "peak_0.16_0.32_0.45": {
+      "frozen_vab_mv": [
+        10.847956490176447,
+        -6.88731034799044
+      ],
+      "frozen_nominal_slope_ehz": -2.1527093724529025,
+      "illustrative_perturbation_slope_ehz": [
+        -3.119938093837782,
+        -1.1067305852085383
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        }
+      }
+    },
+    "peak_0.16_0.34_0.5": {
+      "frozen_vab_mv": [
+        6.480766028155838,
+        -7.276519548135583
+      ],
+      "frozen_nominal_slope_ehz": -4.748595727949757,
+      "illustrative_perturbation_slope_ehz": [
+        -5.524459813897058,
+        -3.874225313538603
+      ],
+      "steady": {
+        "mesc-bridge-hold-cal-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v1-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        },
+        "mesc-bridge-hold-r101-live-board-v2-hold_samples.bin": {
+          "count": 750,
+          "max_uv_mv": 0.0,
+          "max_vw_mv": 0.0,
+          "avg_uv_mv": 0.0
+        }
+      }
+    }
+  },
+  "interpretation": "冻结磁链的局部斜率与已采样稳态点的复算。扰动是设定的敏感性范围，不能替代真实低电流动态数据。",
+  "historical_input_sensitivity_only": {
+    "v3": {
+      "frozen_peak_phase_ma": 52.000001072883606,
+      "baseline_ab_mv": [
+        2.543799176419448,
+        -7.133508988873157
+      ],
+      "candidate_ab_mv": [
+        19.550920396885996,
+        -6.000540036237282
+      ],
+      "multiplier": 0.4,
+      "note": "历史不同镜像、R 及电流标定，仅检查敏感性，不是同机测得的低电流校准。"
+    },
+    "v5": {
+      "frozen_peak_phase_ma": 401.0000228881836,
+      "baseline_ab_mv": [
+        87.62428387343223,
+        7.21716875682307
+      ],
+      "candidate_ab_mv": [
+        87.62428387343223,
+        7.21716875682307
+      ],
+      "multiplier": 1.0,
+      "note": "历史不同镜像、R 及电流标定，仅检查敏感性，不是同机测得的低电流校准。"
+    }
+  },
+  "proposed_curve": {
+    "multiplier_below_160ma": 0.4,
+    "full_multiplier_at_ma": 320,
+    "interpolation": "linear",
+    "scope": "只考虑独立 R101 定角对照，不在旋转或正式接管固件上套用；仅执行模型参数变化，实际开关死区和所有保护值保持。",
+    "frozen_candidate_slope_ehz": 0.4431769830441949,
+    "qualification": "未用实测渐入电压和真实机械角验证，瞬时冻结点的拟合不能保证整轮不过速。"
+  }
+}

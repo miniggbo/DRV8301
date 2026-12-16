@@ -1,0 +1,438 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "BaselineDry",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/BaselineDry",
+      "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_MAKE_PROGRAM": "D:/Study/STM32Cube/STM32CubeCLT_1.21.0/Ninja/bin/ninja.exe",
+        "VALIDATION_STAGE": "BASELINE_DRY"
+      }
+    },
+    {
+      "name": "BaselineScopeMarkerDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/BaselineScopeMarkerDry",
+      "cacheVariables": {
+        "DRV8301_SCOPE_MARKER_DRY": true
+      }
+    },
+    {
+      "name": "MescBenchDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBenchDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BENCH_DRY"
+      }
+    },
+    {
+      "name": "MescAdcDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescAdcDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_ADC_DRY"
+      }
+    },
+    {
+      "name": "MescControlBenchDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescControlBenchDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_CONTROL_BENCH_DRY"
+      }
+    },
+    {
+      "name": "MescControlAdcDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescControlAdcDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_CONTROL_ADC_DRY"
+      }
+    },
+    {
+      "name": "MescControlPwmDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescControlPwmDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_CONTROL_PWM_DRY"
+      }
+    },
+    {
+      "name": "MescBridgePwmDry",
+      "inherits": "MescControlPwmDry",
+      "binaryDir": "${sourceDir}/build/MescBridgePwmDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_PWM_DRY"
+      }
+    },
+    {
+      "name": "MescBridgeProbeDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeProbeDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_PROBE_DRY",
+        "FOC_INDUCTANCE_DRY": true
+      }
+    },
+    {
+      "name": "MescBridgeProbe",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeProbe",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_PROBE",
+        "FOC_INDUCTANCE_DRY": false
+      }
+    },
+    {
+      "name": "MescBridgeRotateDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_ROTATE_DRY",
+        "FOC_INDUCTANCE_DRY": true
+      }
+    },
+    {
+      "name": "MescBridgeRotate",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotate",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_ROTATE",
+        "FOC_INDUCTANCE_DRY": false
+      }
+    },
+    {
+      "name": "MescBridgeHoldDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldDry",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_HOLD_DRY",
+        "FOC_INDUCTANCE_DRY": true
+      }
+    },
+    {
+      "name": "MescBridgeHold",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeHold",
+      "cacheVariables": {
+        "VALIDATION_STAGE": "MESC_BRIDGE_HOLD",
+        "FOC_INDUCTANCE_DRY": false
+      }
+    },
+    {
+      "name": "BaselineGainDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/BaselineGainDry",
+      "cacheVariables": {
+        "DRV8301_GAIN_VERIFY_DRY": true
+      }
+    },
+    {
+      "name": "BaselineInjectionDry",
+      "inherits": "BaselineGainDry",
+      "binaryDir": "${sourceDir}/build/BaselineInjectionDry",
+      "cacheVariables": {
+        "DRV8301_INJECTION_WINDOW_DRY": true
+      }
+    },
+    {
+      "name": "BaselineInjectionLinearityDry",
+      "inherits": "BaselineInjectionDry",
+      "binaryDir": "${sourceDir}/build/BaselineInjectionLinearityDry",
+      "cacheVariables": {
+        "DRV8301_ADC2_LINEARITY_DRY": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldCalDry",
+      "inherits": "MescBridgeHoldDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldCalDry",
+      "cacheVariables": {
+        "MESC_HOLD_CURRENT_CAL": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldCal",
+      "inherits": "MescBridgeHold",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldCal",
+      "cacheVariables": {
+        "MESC_HOLD_CURRENT_CAL": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldR101Dry",
+      "inherits": "MescBridgeHoldCalDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldR101Dry",
+      "cacheVariables": {
+        "MESC_HOLD_R101": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldR101",
+      "inherits": "MescBridgeHoldCal",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldR101",
+      "cacheVariables": {
+        "MESC_HOLD_R101": true
+      }
+    },
+    {
+      "name": "MescBridgeRotateR101Dry",
+      "inherits": "MescBridgeRotateDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateR101Dry",
+      "cacheVariables": {
+        "MESC_HOLD_CURRENT_CAL": true,
+        "MESC_HOLD_R101": true
+      }
+    },
+    {
+      "name": "MescBridgeRotateR101",
+      "inherits": "MescBridgeRotate",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateR101",
+      "cacheVariables": {
+        "MESC_HOLD_CURRENT_CAL": true,
+        "MESC_HOLD_R101": true
+      }
+    },
+    {
+      "name": "MescBridgeRotateR101600Dry",
+      "inherits": "MescBridgeRotateR101Dry",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateR101600Dry",
+      "cacheVariables": {
+        "MESC_ROTATE_600MA": true
+      }
+    },
+    {
+      "name": "MescBridgeRotateR101600Trace",
+      "inherits": "MescBridgeRotateR101600",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateR101600Trace",
+      "cacheVariables": {
+        "MESC_ROTATE_TRACE": true
+      }
+    },
+    {
+      "name": "MescBridgeRotateR101600TraceDry",
+      "inherits": "MescBridgeRotateR101600Dry",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateR101600TraceDry",
+      "cacheVariables": {
+        "MESC_ROTATE_TRACE": true
+      }
+    },
+    {
+      "name": "MescBridgeRotateR101600",
+      "inherits": "MescBridgeRotateR101",
+      "binaryDir": "${sourceDir}/build/MescBridgeRotateR101600",
+      "cacheVariables": {
+        "MESC_ROTATE_600MA": true
+      }
+    },
+    {
+      "name": "BaselinePhaseAdcDry",
+      "inherits": "BaselineDry",
+      "binaryDir": "${sourceDir}/build/BaselinePhaseAdcDry",
+      "cacheVariables": {
+        "DRV8301_PHASE_ADC_DRY": true
+      }
+    },
+    {
+      "name": "BaselinePhaseAdcSyncDry",
+      "inherits": "BaselinePhaseAdcDry",
+      "binaryDir": "${sourceDir}/build/BaselinePhaseAdcSyncDry",
+      "cacheVariables": {
+        "DRV8301_PHASE_ADC_SYNC_DRY": true
+      }
+    },
+    {
+      "name": "BaselinePhaseAdcDmaDry",
+      "inherits": "BaselinePhaseAdcSyncDry",
+      "binaryDir": "${sourceDir}/build/BaselinePhaseAdcDmaDry",
+      "cacheVariables": {
+        "DRV8301_PHASE_ADC_DMA_DRY": true
+      }
+    },
+    {
+      "name": "BaselinePhaseAdcSweepDry",
+      "inherits": "BaselinePhaseAdcSyncDry",
+      "binaryDir": "${sourceDir}/build/BaselinePhaseAdcSweepDry",
+      "cacheVariables": {
+        "DRV8301_PHASE_ADC_SWEEP_DRY": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldR101VoltageDry",
+      "inherits": "MescBridgeHoldR101Dry",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldR101VoltageDry",
+      "cacheVariables": {
+        "MESC_HOLD_VOLTAGE": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldR101CurveDry",
+      "inherits": "MescBridgeHoldR101VoltageDry",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldR101CurveDry",
+      "cacheVariables": {
+        "MESC_HOLD_DEADTIME_CURVE": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldR101Curve",
+      "inherits": "MescBridgeHoldR101Voltage",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldR101Curve",
+      "cacheVariables": {
+        "MESC_HOLD_DEADTIME_CURVE": true
+      }
+    },
+    {
+      "name": "MescBridgeHoldR101Voltage",
+      "inherits": "MescBridgeHoldR101",
+      "binaryDir": "${sourceDir}/build/MescBridgeHoldR101Voltage",
+      "cacheVariables": {
+        "MESC_HOLD_VOLTAGE": true
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "BaselineDry",
+      "configurePreset": "BaselineDry"
+    },
+    {
+      "name": "BaselinePhaseAdcDry",
+      "configurePreset": "BaselinePhaseAdcDry"
+    },
+    {
+      "name": "BaselinePhaseAdcSyncDry",
+      "configurePreset": "BaselinePhaseAdcSyncDry"
+    },
+    {
+      "name": "BaselinePhaseAdcDmaDry",
+      "configurePreset": "BaselinePhaseAdcDmaDry"
+    },
+    {
+      "name": "BaselinePhaseAdcSweepDry",
+      "configurePreset": "BaselinePhaseAdcSweepDry"
+    },
+    {
+      "name": "BaselineScopeMarkerDry",
+      "configurePreset": "BaselineScopeMarkerDry"
+    },
+    {
+      "name": "MescBenchDry",
+      "configurePreset": "MescBenchDry"
+    },
+    {
+      "name": "MescAdcDry",
+      "configurePreset": "MescAdcDry"
+    },
+    {
+      "name": "MescControlBenchDry",
+      "configurePreset": "MescControlBenchDry"
+    },
+    {
+      "name": "MescControlAdcDry",
+      "configurePreset": "MescControlAdcDry"
+    },
+    {
+      "name": "MescControlPwmDry",
+      "configurePreset": "MescControlPwmDry"
+    },
+    {
+      "name": "MescBridgePwmDry",
+      "configurePreset": "MescBridgePwmDry"
+    },
+    {
+      "name": "MescBridgeProbeDry",
+      "configurePreset": "MescBridgeProbeDry"
+    },
+    {
+      "name": "MescBridgeProbe",
+      "configurePreset": "MescBridgeProbe"
+    },
+    {
+      "name": "MescBridgeRotateDry",
+      "configurePreset": "MescBridgeRotateDry"
+    },
+    {
+      "name": "MescBridgeRotate",
+      "configurePreset": "MescBridgeRotate"
+    },
+    {
+      "name": "MescBridgeHoldDry",
+      "configurePreset": "MescBridgeHoldDry"
+    },
+    {
+      "name": "MescBridgeHold",
+      "configurePreset": "MescBridgeHold"
+    },
+    {
+      "name": "BaselineGainDry",
+      "configurePreset": "BaselineGainDry"
+    },
+    {
+      "name": "BaselineInjectionDry",
+      "configurePreset": "BaselineInjectionDry"
+    },
+    {
+      "name": "BaselineInjectionLinearityDry",
+      "configurePreset": "BaselineInjectionLinearityDry"
+    },
+    {
+      "name": "MescBridgeHoldCalDry",
+      "configurePreset": "MescBridgeHoldCalDry"
+    },
+    {
+      "name": "MescBridgeHoldCal",
+      "configurePreset": "MescBridgeHoldCal"
+    },
+    {
+      "name": "MescBridgeHoldR101Dry",
+      "configurePreset": "MescBridgeHoldR101Dry"
+    },
+    {
+      "name": "MescBridgeHoldR101",
+      "configurePreset": "MescBridgeHoldR101"
+    },
+    {
+      "name": "MescBridgeHoldR101VoltageDry",
+      "configurePreset": "MescBridgeHoldR101VoltageDry"
+    },
+    {
+      "name": "MescBridgeHoldR101CurveDry",
+      "configurePreset": "MescBridgeHoldR101CurveDry"
+    },
+    {
+      "name": "MescBridgeHoldR101Curve",
+      "configurePreset": "MescBridgeHoldR101Curve"
+    },
+    {
+      "name": "MescBridgeHoldR101Voltage",
+      "configurePreset": "MescBridgeHoldR101Voltage"
+    },
+    {
+      "name": "MescBridgeRotateR101Dry",
+      "configurePreset": "MescBridgeRotateR101Dry"
+    },
+    {
+      "name": "MescBridgeRotateR101",
+      "configurePreset": "MescBridgeRotateR101"
+    },
+    {
+      "name": "MescBridgeRotateR101600Dry",
+      "configurePreset": "MescBridgeRotateR101600Dry"
+    },
+    {
+      "name": "MescBridgeRotateR101600Trace",
+      "configurePreset": "MescBridgeRotateR101600Trace"
+    },
+    {
+      "name": "MescBridgeRotateR101600TraceDry",
+      "configurePreset": "MescBridgeRotateR101600TraceDry"
+    },
+    {
+      "name": "MescBridgeRotateR101600",
+      "configurePreset": "MescBridgeRotateR101600"
+    }
+  ]
+}
