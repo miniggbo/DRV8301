@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "EncoderDry",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/EncoderDry",
+      "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_MAKE_PROGRAM": "D:/Study/STM32Cube/STM32CubeCLT_1.21.0/Ninja/bin/ninja.exe",
+        "VALIDATION_STAGE": "BASELINE_DRY"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "EncoderDry",
+      "configurePreset": "EncoderDry"
+    }
+  ]
+}

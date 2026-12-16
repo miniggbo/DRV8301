@@ -1,0 +1,8 @@
+{
+  "source": "F:\\Project\\FOC_Motor\\Firmware\\FOC_Motor",
+  "files": {
+    "App/Src/mt6701_frame.c": "1c706c7e6ed2fd70a9eff33c411aa00d776a7befaa4ec586f82024ad44c4563d",
+    "App/Inc/mt6701_frame.h": "e237b1f4bc3115efb5e019bccbb3e106e14ca4b74c65ffc6449412ea82faeb3d"
+  },
+  "hardware_ported": false
+}

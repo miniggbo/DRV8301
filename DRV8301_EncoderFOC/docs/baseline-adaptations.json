@@ -1,0 +1,52 @@
+{
+  "Core/Src/foc_run.c": {
+    "baseline_sha256": "c54c814bdbfe74e5c67cd1509734e06be2ca704fb19d2eb1c6bec698dc0547ca",
+    "sha256": "9183dcc71c331b444a316ed85bd680bfdab0cb2ee8f0b665d4db9399796c128d",
+    "reason": "原五处等价关桥条件保留；新MESC_CONTROL_ADC_DRY仅真实ADC数学链，CCR1..3全程零，模拟1500执行记录明确source=1，不走原虚拟占空硬件提交；原保护和6000周期总预算保留，旧阶段不变；新阶段仅以0.7方框证明圆内输入，边界保留原hypot判定；独立MESC_CONTROL_PWM_DRY复用原run_submit写CCR和周期确认，数学预算6000，末尾窗口及零CCER/MOE保护保留；新增MESC_BRIDGE_PWM_DRY真实OFF八帧中性提交及结束清理，首帧不伪造applied，原run_submit及其保护不变，命令仍禁止通电；独立MESC_BRIDGE_PROBE固定角200ms候选：专用单次ARM、真实OFF确认后开启和读回、STOP/保护先关硬件，原提交不变，旧预设保持硬锁；头文件增加构建互斥；Probe逐帧执行记录改用既有按字RAM清零后逐字段赋值，去除Flash逐字节memset，所有字段和原截止不变；新增独立ROTATE profile与命令，400mA/0.40V/5秒、2电Hz/s升至5电Hz，不接管；固定角预设参数保留，原run_submit、窗口和全部保护不变；旋转v2将原尾部四项按原短路顺序分项并冻结实际读取值，只在立即关桥且原清理完成后写首条；原run_submit和阈值不变，固定角及旧阶段保留原聚合检查；旋转v3在原状态/模式门后等价直读固定Rank1 JDR1，完整断言及旧模式保留HAL；双路顺序、清标志、原始保护、DWT时间戳位置和尾部冻结不变；旋转v4仅本次快照ADC公共CCR及双路JSQR，保留全部原位条件，旧模式及时间戳、提交和截止不变"
+  },
+  "Core/Inc/motor_float_finite.h": {
+    "baseline_sha256": "ea071138302f02ddb15c8644960d3707c1cee429683033541efec60c835ac96c",
+    "sha256": "c3c01822c3a883efc3ca18c63d09bcf9de4e2e8a873b7b866809ac09df52a7b5",
+    "reason": "仅MESC_ADC_DRY复用已有IEEE有限值位检查，NaN/Inf拒绝条件保持，其他模式不变"
+  },
+  "Core/Src/foc_epoch.c": {
+    "baseline_sha256": "451ec12042d9fb7a7e771ca5065c73e1da03854e0f70207ad04a9cd791f22032",
+    "sha256": "b7f311b593e17c0794dd635d301d07dfea95d248119b823ea6fe58765bdf9e76",
+    "reason": "仅MESC_CONTROL_ADC_DRY复用已有等价周期配置位合并检查，全部寄存器和计数条件保持"
+  },
+  "Core/Src/motor_pwm_plan.c": {
+    "baseline_sha256": "91019396f97da3fbbb6aae28b836e45fc50da8040fb8ea781a188ae1a8ed82e7",
+    "sha256": "a8be0a9ce12b5b186a61f242cf08e3260fef209c219c425177758e7184f0df1f",
+    "reason": "仅MESC_CONTROL_ADC_DRY新增保守单精度内界证书，严格包含于原双精度4ppm内界；其余路径完整保留旧判定，其他阶段不变"
+  },
+  "Core/Src/motor_foc_frame_transfer.c": {
+    "baseline_sha256": "86fbef157fc56ae615f3f93610f092ac7630e997209096d1c02ee3625ca84844",
+    "sha256": "375be02420e4927c43b77e5d859aee054766eec835a4d5af212a149b7422cff4",
+    "reason": "仅MESC_CONTROL_ADC_DRY新增L1严格内界，预留4epsilon舍入余量，边界保留原双精度门；其他阶段不变"
+  },
+  "Core/Src/foc_run_app.c": {
+    "baseline_sha256": "b3116f594578fe69d98e28ae37c410ec343cf824f8bacbfde122a8135550d878",
+    "sha256": "d105e12c2d7b0726f17f44521afedf23660af7201d8db547f97caea114d0176f",
+    "reason": "仅MESC_CONTROL_PWM_DRY替换关桥配置说明字符串；原命令和禁止通电逻辑不变；新增MESC_BRIDGE_PWM_DRY真实OFF八帧中性提交及结束清理，首帧不伪造applied，原run_submit及其保护不变，命令仍禁止通电；独立MESC_BRIDGE_PROBE固定角200ms候选：专用单次ARM、真实OFF确认后开启和读回、STOP/保护先关硬件，原提交不变，旧预设保持硬锁；头文件增加构建互斥；新增独立ROTATE profile与命令，400mA/0.40V/5秒、2电Hz/s升至5电Hz，不接管；固定角预设参数保留，原run_submit、窗口和全部保护不变"
+  },
+  "tests/foc_inductance_app_test.py": {
+    "baseline_sha256": "c343b0c634387910c3928aae0b52eff58419644c73dacd512913493323437f35",
+    "sha256": "955cd6e5eae6e9b9cf2f7466be15c9dd9729842371c1cf0f757007fef52d6727",
+    "reason": "原禁止通电命令测试保留，额外在CCR关桥模式执行相同断言；优化档使用不同exe避免Windows占用"
+  },
+  "Core/Inc/foc_run.h": {
+    "baseline_sha256": "aaa3e6be9f58a234803db5ab77cf953775a79e65fff2d39191af9597856e3ecf",
+    "sha256": "14499ac91534c3f4480523bfa0816b175b069f8eebe2a6a64255aabf949c4a1f",
+    "reason": "；独立MESC_BRIDGE_PROBE固定角200ms候选：专用单次ARM、真实OFF确认后开启和读回、STOP/保护先关硬件，原提交不变，旧预设保持硬锁；头文件增加构建互斥；新增独立ROTATE profile与命令，400mA/0.40V/5秒、2电Hz/s升至5电Hz，不接管；固定角预设参数保留，原run_submit、窗口和全部保护不变"
+  },
+  "Core/Inc/motor_pwm_execution.h": {
+    "baseline_sha256": "35727f5dfedf47f5acb44fc8d02eae8ae986512862373751107c76317f996d4d",
+    "sha256": "cbe66923a6ec551dc6e886030bc5d35990c9a1fb570ea576a75c00aff8590333",
+    "reason": "；新增初始化时显式启用的低电流连续执行电压模型及配置快照，默认旧符号模型保留，仅Probe启用200mA候选；硬件死区、CCR、原始电流/母线/时限与M2保护均不变"
+  },
+  "Core/Src/motor_pwm_execution.c": {
+    "baseline_sha256": "ba8276b568c047ba6b30b4c07e1e8296c126a5642e0e46457a6f905117f7b6bd",
+    "sha256": "01af83c83511e79a3bbf3b7062a891ea68434d9e9e8ddbca47a8a51863192b91",
+    "reason": "；新增初始化时显式启用的低电流连续执行电压模型及配置快照，默认旧符号模型保留，仅Probe启用200mA候选；硬件死区、CCR、原始电流/母线/时限与M2保护均不变；v8配置快照复用四字分组完整位比较，保留全部字节/填充及原拒绝条件，原提交和截止不改"
+  }
+}

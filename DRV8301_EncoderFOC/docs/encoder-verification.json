@@ -1,0 +1,30 @@
+{
+  "host_tests": [
+    {
+      "flags": [
+        "-O0"
+      ],
+      "passed": true
+    },
+    {
+      "flags": [
+        "-O2"
+      ],
+      "passed": true
+    },
+    {
+      "flags": [
+        "-O3",
+        "-flto"
+      ],
+      "passed": true
+    }
+  ],
+  "original_sensorless_sources_unchanged": true,
+  "motor_started": false,
+  "firmware_flashed": false,
+  "arm_build": "EncoderDry",
+  "live_stage_rejected": true,
+  "review": "独立只读审查无待修复P1/P2",
+  "elf_sha256": "a8ed8c96a977a6c68aa0906be52f63a949e01c898c3333719968e32658b9e4ad"
+}
